@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare Tunnel Command Generator — Expose Localhost in Seconds | Lantern</title>
+<meta name="description" content="Free Cloudflare tunnel command generator. Get the exact cloudflared command to expose localhost to the internet — quick tunnels or your own domain. No YAML, no dashboard maze, one copy-paste.">
+<meta name="keywords" content="cloudflare tunnel command, expose localhost to internet, cloudflared command generator, cloudflare tunnel gui, ngrok alternative, localhost public url">
+<link rel="canonical" href="https://speedjames45-svg.github.io/lantern/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lantern — Cloudflare Tunnel Command Generator">
+<meta property="og:description" content="Expose localhost to the internet in one copy-paste command. No YAML, no dashboard maze.">
+<meta property="og:url" content="https://speedjames45-svg.github.io/lantern/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lantern — Cloudflare Tunnel Command Generator">
+<meta name="twitter:description" content="Expose localhost to the internet in one copy-paste command.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Lantern — Cloudflare Tunnel Command Generator",
+  "url": "https://speedjames45-svg.github.io/lantern/",
+  "description": "Generate the exact cloudflared command to expose localhost through a Cloudflare tunnel, quick or named.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a Cloudflare tunnel?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A Cloudflare tunnel is a secure outbound connection from your local machine to Cloudflare's network that exposes a localhost service to the internet. You don't need to open ports, configure a router, or buy a static IP." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is cloudflared free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. cloudflared is free and open source, and quick tunnels (trycloudflare.com URLs) need no account at all. Named tunnels with your own domain are also free as long as the domain is on Cloudflare." }
+    },
+    {
+      "@type": "Question",
+      "name": "Quick tunnel vs named tunnel — what's the difference?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A quick tunnel gives you a random trycloudflare.com URL instantly with no account. A named tunnel uses your own domain (like app.example.com) with a stable address, which is better for demos, webhooks, and production testing." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a domain to expose localhost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Quick tunnels work with zero setup and no domain. If you want a stable, branded URL, add a domain to Cloudflare and create a named tunnel." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a tunnel safer than port forwarding?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. A tunnel makes no inbound connections to your machine — traffic arrives through Cloudflare's edge — so there's no open port on your router and no static IP exposure. It's the recommended way to expose local services." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does cloudflared work on Windows?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. cloudflared ships Windows, macOS, and Linux binaries, plus a winget/choco install path. The commands this tool generates work unchanged on Windows PowerShell, cmd, and bash." }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #101014;
+    --ink: #f2f0ea;
+    --muted: #9a978f;
+    --line: #2a2a31;
+    --accent: #e8a33d;
+    --card: #181820;
+    --ok: #6ec97a;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.5;
+    padding: 24px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  header { margin: 24px 0 24px; }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  header p { color: var(--muted); margin-top: 8px; font-size: 15px; }
+  .field { margin-bottom: 22px; }
+  label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+  input, select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--ink);
+    appearance: none;
+  }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .toggle { display: flex; gap: 8px; margin-top: 8px; }
+  .toggle button {
+    flex: 1; font: inherit; font-size: 14px; padding: 10px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--card); color: var(--ink); cursor: pointer;
+  }
+  .toggle button.active { border-color: var(--accent); color: var(--accent); }
+  .cmd {
+    margin: 28px 0 12px;
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    user-select: all;
+  }
+  .copybtn {
+    display: inline-block; font: inherit; font-size: 15px; font-weight: 700;
+    padding: 12px 22px; border: none; border-radius: var(--radius);
+    background: var(--accent); color: #101014; cursor: pointer;
+  }
+  .copybtn:active { transform: translateY(1px); }
+  .copied { color: var(--ok); font-size: 14px; margin-left: 10px; }
+  .content { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .content h2 { font-size: 20px; margin-bottom: 12px; }
+  .content h3 { font-size: 16px; margin: 18px 0 6px; }
+  .content p { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+  .content code { background: var(--card); border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  .faq details { margin-bottom: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .faq summary { font-weight: 700; cursor: pointer; font-size: 15px; }
+  .faq p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 22px; }
+  .note a { color: var(--accent); }
+  footer { margin-top: 40px; padding: 16px 0 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lantern</h1>
+  <p>Expose localhost to the internet in one copy-paste command. No YAML, no dashboard maze.</p>
+</header>
+
+<div class="field">
+  <label>Tunnel type</label>
+  <div class="toggle" id="typeToggle">
+    <button data-type="quick" class="active">Quick tunnel (no account)</button>
+    <button data-type="named">Named tunnel (your domain)</button>
+  </div>
+</div>
+
+<div class="field">
+  <label for="port">Local port</label>
+  <input type="number" id="port" value="3000" min="1" max="65535">
+</div>
+
+<div class="field" id="protoField">
+  <label for="proto">Local protocol</label>
+  <select id="proto">
+    <option value="http" selected>http</option>
+    <option value="https">https</option>
+  </select>
+</div>
+
+<div class="field" id="domainField" hidden>
+  <label for="domain">Your domain (e.g. app.example.com)</label>
+  <input type="text" id="domain" placeholder="app.example.com">
+</div>
+
+<div class="cmd" id="cmd"></div>
+<button class="copybtn" id="copy">Copy command</button><span class="copied" id="copied" hidden>Copied ✓</span>
+
+<p class="note">Quick tunnels give you a random trycloudflare.com URL. Named tunnels need <code>cloudflared</code> installed and a domain on Cloudflare. Learn more at <a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/" target="_blank" rel="noopener">Cloudflare docs</a>.</p>
+
+<section class="content">
+  <h2>Expose localhost to the internet without the headache</h2>
+  <p>Every developer has been there: you built it locally, and now you need a client, a collaborator, or a webhook to reach it. The old ways hurt — router port forwarding is a security risk, static IPs cost money, and the popular tunneling CLIs bury the useful path behind configuration.</p>
+  <p>Cloudflare tunnels fix that with one outbound connection. This tool generates the exact command for your setup — pick quick or named, set your port, copy, paste, done.</p>
+
+  <h3>When you'd use each option</h3>
+  <p><strong>Quick tunnel:</strong> a demo for a client, testing a webhook locally, sharing a staging build — anything that needs a URL in the next 30 seconds.</p>
+  <p><strong>Named tunnel:</strong> a stable endpoint that survives restarts, a branded demo URL, or a service you want pointing at a real domain with HTTPS already handled by Cloudflare.</p>
+
+  <div class="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is a Cloudflare tunnel?</summary><p>A Cloudflare tunnel is a secure outbound connection from your local machine to Cloudflare's network that exposes a localhost service to the internet. No open ports, no router config, no static IP.</p></details>
+    <details><summary>Is cloudflared free?</summary><p>Yes. cloudflared is free and open source, and quick tunnels (trycloudflare.com URLs) need no account at all. Named tunnels with your own domain are also free as long as the domain is on Cloudflare.</p></details>
+    <details><summary>Quick tunnel vs named tunnel — what's the difference?</summary><p>A quick tunnel gives you a random trycloudflare.com URL instantly with no account. A named tunnel uses your own domain with a stable address — better for demos, webhooks, and production testing.</p></details>
+    <details><summary>Do I need a domain to expose localhost?</summary><p>No. Quick tunnels work with zero setup and no domain. If you want a stable, branded URL, add a domain to Cloudflare and create a named tunnel.</p></details>
+    <details><summary>Is a tunnel safer than port forwarding?</summary><p>Yes. A tunnel makes no inbound connections to your machine — traffic arrives through Cloudflare's edge — so there's no open port on your router and no static IP exposure.</p></details>
+    <details><summary>Does cloudflared work on Windows?</summary><p>Yes. cloudflared ships Windows, macOS, and Linux binaries, plus a winget/choco install path. The commands this tool generates work unchanged on Windows PowerShell, cmd, and bash.</p></details>
+  </div>
+</section>
+
+<footer>
+  <p>Lantern — free Cloudflare tunnel command generator for developers.</p>
+</footer>
+
+<script>
+const typeToggle = document.getElementById('typeToggle');
+const domainField = document.getElementById('domainField');
+const cmdEl = document.getElementById('cmd');
+const copyBtn = document.getElementById('copy');
+const copiedEl = document.getElementById('copied');
+let mode = 'quick';
+
+function build() {
+  const port = document.getElementById('port').value || 3000;
+  const proto = document.getElementById('proto').value;
+  const domain = document.getElementById('domain').value.trim();
+  let cmd = '';
+  if (mode === 'quick') {
+    cmd = `cloudflared tunnel --url ${proto}://localhost:${port}`;
+  } else {
+    cmd = `cloudflared tunnel login\ncloudflared tunnel create lantern\ncloudflared tunnel route dns lantern ${domain}\ncloudflared tunnel run lantern --url ${proto}://localhost:${port}`;
+  }
+  cmdEl.textContent = cmd;
+}
+typeToggle.addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  mode = btn.dataset.type;
+  typeToggle.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+  domainField.hidden = mode !== 'named';
+  build();
+});
+['port','proto','domain'].forEach(id => {
+  document.getElementById(id).addEventListener('input', build);
+  document.getElementById(id).addEventListener('change', build);
+});
+copyBtn.addEventListener('click', async () => {
+  await navigator.clipboard.writeText(cmdEl.textContent);
+  copiedEl.hidden = false;
+  setTimeout(() => copiedEl.hidden = true, 1500);
+});
+build();
+</script>
+</body>
+</html>

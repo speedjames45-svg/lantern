@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://speedjames45-svg.github.io/lantern/sitemap.xml
